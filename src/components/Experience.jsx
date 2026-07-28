@@ -20,9 +20,9 @@ const EXPERIENCES = [
     subtitle: 'Research & Development Center',
     period: '06/2024 - 12/2024',
     points: [
-      'Designed and developed controller subsystems for custom IoT hardware and multi-sensor modules.',
-      'Programmed device-level control logic and firmware to interface with hardware sensor inputs.',
-      'Established data communication channels and integrated IoT hardware components with the core application system.'
+      'Designed and implemented software logic and backend services for IoT controller subsystems.',
+      'Developed data ingestion pipelines and system logic to process and filter input from multi-sensor modules.',
+      'Established secure and real-time data communication channels (MQTT/WebSockets) to integrate IoT devices with core applications.'
     ]
   }
 ]
