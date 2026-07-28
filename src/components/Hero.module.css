@@ -1,0 +1,240 @@
+.hero {
+  min-height: 100vh;
+  padding: 0 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+  position: relative;
+  overflow: hidden;
+  z-index: 2;
+}
+.gridOverlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,191,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,191,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridScroll 20s linear infinite;
+  pointer-events: none;
+}
+@keyframes gridScroll {
+  from { background-position: 0 0; }
+  to   { background-position: 60px 60px; }
+}
+
+/* ---- CONTENT ---- */
+.content {
+  flex: 1;
+  max-width: 600px;
+  z-index: 2;
+  animation: fadeInUp 0.8s 0.2s both;
+}
+.tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.9rem;
+  color: #00ff88;
+  margin-bottom: 1rem;
+}
+.arrow { margin-right: 0.3rem; }
+.cursor {
+  animation: blink 1s step-end infinite;
+  color: #00ff88;
+}
+@keyframes blink { 50% { opacity: 0; } }
+
+/* ---- GLITCH NAME ---- */
+.name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #fff;
+  margin-bottom: 1rem;
+  position: relative;
+  animation: fadeInUp 0.8s 0.4s both;
+}
+.name::before,
+.name::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  font-family: inherit; font-size: inherit; font-weight: inherit;
+}
+.name::before {
+  color: #00bfff;
+  animation: glitch1 4s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 30%, 0 30%);
+}
+.name::after {
+  color: #ff0055;
+  animation: glitch2 4s infinite;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+}
+@keyframes glitch1 {
+  0%,88%,100% { transform: translate(0); opacity: 0; }
+  90% { transform: translate(-3px,-2px); opacity: 0.8; }
+  92% { transform: translate(3px, 2px); opacity: 0.8; }
+  94% { transform: translate(-2px, 1px); opacity: 0.6; }
+}
+@keyframes glitch2 {
+  0%,88%,100% { transform: translate(0); opacity: 0; }
+  89% { transform: translate(3px, 1px); opacity: 0.8; }
+  91% { transform: translate(-3px,-1px); opacity: 0.8; }
+  93% { transform: translate(2px,-2px); opacity: 0.5; }
+}
+
+/* ---- TYPING ---- */
+.titleWrap {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: #00bfff;
+  margin-bottom: 1.5rem;
+  min-height: 2em;
+  animation: fadeInUp 0.8s 0.6s both;
+  display: flex;
+  align-items: center;
+}
+.prefix { color: #00ff88; margin-right: 0.4rem; }
+.typing {}
+.caret {
+  display: inline-block;
+  width: 2px; height: 1.1em;
+  background: #00bfff;
+  margin-left: 3px;
+  animation: blink 1s step-end infinite;
+}
+
+/* ---- DESC ---- */
+.desc {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  animation: fadeInUp 0.8s 0.8s both;
+}
+
+/* ---- BUTTONS ---- */
+.btns {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 2.5rem;
+  animation: fadeInUp 0.8s 1s both;
+}
+
+/* ---- STATS ---- */
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  animation: fadeInUp 0.8s 1.2s both;
+}
+.statGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.statItem { text-align: center; }
+.statNum {
+  display: block;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: #00ff88;
+  text-shadow: 0 0 12px #00ff88;
+}
+.statLabel {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+.divider { color: rgba(0,191,255,0.5); font-size: 1.5rem; padding: 0 0.8rem; }
+
+/* ---- AVATAR ---- */
+.avatarWrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 380px; height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  transition: transform 0.1s ease;
+  animation: fadeInRight 0.8s 0.5s both;
+}
+.hexFrame {
+  width: 260px; height: 260px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #00ff88;
+  box-shadow: 0 0 40px rgba(0,255,136,0.4), 0 0 80px rgba(0,255,136,0.1);
+  position: relative;
+  z-index: 2;
+}
+.avatar {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: saturate(1.2) contrast(1.05);
+  transition: transform 0.5s ease;
+}
+.avatar:hover { transform: scale(1.05); }
+
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid;
+  animation: ringRotate 8s linear infinite;
+}
+.ring1 { width: 300px; height: 300px; border-color: rgba(0,255,136,0.3); animation-duration: 8s; }
+.ring2 { width: 340px; height: 340px; border-color: rgba(0,191,255,0.2); animation-duration: 14s; animation-direction: reverse; }
+.ring3 { width: 375px; height: 375px; border-color: rgba(191,0,255,0.15); animation-duration: 22s; }
+@keyframes ringRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.hud {
+  position: absolute;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.6rem;
+  color: #00ff88;
+  background: rgba(0,255,136,0.05);
+  border: 1px solid rgba(0,255,136,0.3);
+  padding: 2px 8px;
+  border-radius: 2px;
+  white-space: nowrap;
+  z-index: 3;
+}
+.hudTL { top: 30px; left: 10px; }
+.hudTR { top: 30px; right: 10px; }
+.hudBL { bottom: 30px; left: 10px; }
+.hudBR { bottom: 30px; right: 10px; }
+
+/* ---- ANIMATIONS ---- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeInRight {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 7rem 2rem 4rem;
+  }
+  .btns { justify-content: center; }
+  .stats { justify-content: center; }
+  .avatarWrap { width: 280px; height: 280px; }
+  .hexFrame { width: 200px; height: 200px; }
+  .ring1 { width: 220px; height: 220px; }
+  .ring2 { width: 252px; height: 252px; }
+  .ring3 { width: 278px; height: 278px; }
+}

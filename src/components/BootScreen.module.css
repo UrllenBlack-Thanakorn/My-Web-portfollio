@@ -1,0 +1,56 @@
+.boot {
+  position: fixed;
+  inset: 0;
+  background: #080c14;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.content {
+  text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+}
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.4rem, 4.5vw, 3.2rem);
+  font-weight: 900;
+  color: #00ff88;
+  text-shadow: 0 0 30px #00ff88, 0 0 60px #00ff88;
+  letter-spacing: 0.12em;
+  animation: bootPulse 0.8s ease infinite alternate;
+  margin-bottom: 2.5rem;
+}
+@keyframes bootPulse {
+  from { text-shadow: 0 0 20px #00ff88; }
+  to   { text-shadow: 0 0 60px #00ff88, 0 0 120px #00ff88; }
+}
+.barWrap {
+  width: 340px;
+  height: 4px;
+  background: rgba(0,255,136,0.15);
+  border-radius: 2px;
+  margin: 0 auto 1.2rem;
+  overflow: hidden;
+}
+.bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00ff88, #00bfff);
+  border-radius: 2px;
+  box-shadow: 0 0 12px #00ff88;
+  transition: width 0.1s linear;
+}
+.msg {
+  color: #00ff88;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+  margin-bottom: 0.5rem;
+  transition: color 0.3s;
+}
+.granted { color: #ffffff; opacity: 1; font-weight: bold; }
+.pct {
+  color: rgba(0,255,136,0.5);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}

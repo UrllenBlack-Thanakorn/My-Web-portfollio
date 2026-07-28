@@ -1,0 +1,40 @@
+.app { position: relative; min-height: 100vh; }
+
+.cursorGlow {
+  position: fixed;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: radial-gradient(circle, rgba(0,191,255,0.04) 0%, transparent 70%);
+  transform: translate(-50%, -50%);
+  transition: left 0.05s, top 0.05s;
+}
+
+.footer {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 3rem;
+  border-top: 1px solid rgba(0,191,255,0.12);
+  background: #0d1117;
+}
+.footerLogo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 900;
+  color: #00bfff;
+  margin-bottom: 0.8rem;
+}
+.footerText {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.3rem;
+}
+.footerSub {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  color: rgba(122,143,168,0.45);
+}

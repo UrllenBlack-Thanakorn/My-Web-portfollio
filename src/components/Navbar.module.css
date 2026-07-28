@@ -1,0 +1,75 @@
+.nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3rem;
+  background: rgba(8,12,20,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(0,191,255,0.15);
+  transition: padding 0.3s ease, box-shadow 0.3s ease;
+}
+.scrolled {
+  padding: 0.6rem 3rem;
+  box-shadow: 0 4px 30px rgba(0,191,255,0.08);
+}
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #00bfff;
+  letter-spacing: 0.1em;
+}
+.bracket { color: #00ff88; }
+.links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+.link {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+  position: relative;
+}
+.link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1px;
+  background: #00ff88;
+  transition: width 0.3s ease;
+}
+.link:hover,
+.active { color: #00ff88; }
+.link:hover::after,
+.active::after { width: 100%; }
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 0.75rem;
+  color: #00ff88;
+}
+.dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #00ff88;
+  box-shadow: 0 0 8px #00ff88;
+  animation: pulse 1.5s ease infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+@media (max-width: 768px) {
+  .nav { padding: 1rem 1.5rem; }
+  .links { display: none; }
+  .scrolled { padding: 0.7rem 1.5rem; }
+}
