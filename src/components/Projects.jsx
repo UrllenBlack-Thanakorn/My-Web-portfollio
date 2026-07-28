@@ -29,7 +29,7 @@ const PROJECTS = [
     badgeType: 'prototype',
     category: 'IoT & System Integration',
     title: 'SkyWarden - IoT Controller Subsystem',
-    desc: 'ระบบควบคุมทางกายภาพและอุปกรณ์ IoT ภายใต้โครงการพัฒนาเทคโนโลยี SkyWarden โดยรับผิดชอบหลักในการออกแบบและพัฒนาซอฟต์แวร์ระบบควบคุม (Controller Subsystem Logic) และตรรกะการประมวลผลเพื่อจัดการข้อมูลจากเซนเซอร์ต่าง ๆ พร้อมออกแบบโปรโตคอลการสื่อสารข้อมูลแบบเรียลไทม์ (เช่น MQTT, WebSockets) เพื่อเชื่อมต่อและบูรณาการข้อมูลอุปกรณ์เข้ากับระบบคลาวด์หรือระบบประมวลผลหลักได้อย่างมีประสิทธิภาพ',
+    desc: 'ระบบควบคุมทางกายภาพและอุปกรณ์ IoT ภายใต้โครงการพัฒนาเทคโนโลยี SkyWarden โดยรับผิดชอบหลักในการออกแบบและพัฒนาซอฟต์แวร์ระบบควบคุม (Controller Subsystem Logic) และตรรกะการประมวลผลเพื่อจัดการข้อมูลจากเซนเซอร์ต่าง ๆ พร้อมออกแบบโปรโตคอลการสื่อสารข้อมูลแบบเรียลไทม์ (เช่น MQTT, WebSockets) เพื่อเชื่อมต่อและบูรณาการข้อมูลอุปกรณ์เข้ากับระบบประมวลผลหลักได้อย่างมีประสิทธิภาพ',
     tags: ['IoT', 'Backend Integration', 'API Development', 'System Integration'],
     link: '#',
     img: '/Project/SkyWarden IOT Control Part.png'
